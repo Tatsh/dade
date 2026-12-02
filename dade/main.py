@@ -30,6 +30,7 @@ from .mkw.main import mkw as mkw_group
 from .monopoly08.main import main as monopoly_extract
 from .rbplus.main import rbplus as rbplus_group
 from .rhythmin.main import rhythmin as rhythmin_group
+from .sims3.main import sims3 as sims3_group
 from .sopranos.main import sopranos as sopranos_group
 from .tgr.main import tgr as tgr_group
 from .thps2pc.main import cli as thps2pc_group
@@ -105,6 +106,7 @@ main.add_command(mkw_group, name='mkw')
 main.add_command(_monopoly08())
 main.add_command(rbplus_group, name='rbplus')
 main.add_command(rhythmin_group, name='rhythmin')
+main.add_command(sims3_group, name='sims3')
 main.add_command(sopranos_group, name='sopranos')
 main.add_command(tgr_group, name='tgr')
 main.add_command(thps2pc_group, name='thps2pc')

@@ -30,6 +30,7 @@ and :doc:`../utilities`.
    monopoly08
    rbplus
    rhythmin
+   sims3
    sopranos
    tgr
    thps2pc

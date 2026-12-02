@@ -33,6 +33,9 @@ local utils = import 'utils.libjsonnet';
   publishing+: { flathub: 'sh.tat.dade' },
   local top = self,
   python_deps+: {
+    dev+: {
+      'types-defusedxml': utils.latestPypiPackageVersionCaret('types-defusedxml'),
+    },
     main+: {
       anyio: utils.latestPypiPackageVersionCaret('anyio'),
       bascom: '>=0.2.0',
@@ -50,6 +53,7 @@ local utils = import 'utils.libjsonnet';
           version: '<49',
         },
       ],
+      defusedxml: utils.latestPypiPackageVersionCaret('defusedxml'),
       jinja2: utils.latestPypiPackageVersionCaret('jinja2'),
       mido: utils.latestPypiPackageVersionCaret('mido'),
       // numpy 2.5 requires Python 3.12, so Python 3.11 stays on 2.4. 2.3.2 is the first release

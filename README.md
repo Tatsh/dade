@@ -60,6 +60,7 @@ Run `dade --help` to list the games, and `dade <game> --help` to list a game's s
 | `dade monopoly08` | _Monopoly_ (2008, multi-platform)            | Electronic Arts               |
 | `dade rbplus`     | _REFLEC BEAT plus_ (iOS)                     | Konami                        |
 | `dade rhythmin`   | _pop'n rhythmin_ (iOS)                       | Konami                        |
+| `dade sims3`      | _The Sims 3_ (PC)                            | Electronic Arts               |
 | `dade sopranos`   | _The Sopranos: Road to Respect_ (PS2)        | 7 Studios / THQ               |
 | `dade tgr`        | _Top Gear Rally_ (N64) and _Boss Rally_ (PC) | Boss Game Studios / Kemco     |
 | `dade thps2pc`    | _Tony Hawk's Pro Skater 2_ (PC)              | Neversoft / Activision        |
@@ -457,6 +458,22 @@ JSON to standard output:
 - `extract-dialogue` reads the sugoroku board dialogue pools inside a 32-bit app binary, as either
   the compiled-in C header or the runtime binary asset. The dialogue is copyrighted game content and
   is not shipped here; without `--binary` the tables are written out empty.
+
+## The Sims 3
+
+```shell
+dade sims3 extract CustomContent.Sims3Pack FullBuild0.package -o out/
+```
+
+Unpack `.Sims3Pack` downloads and DBPF `.package` files without s3pi or .NET. A Sims3Pack is written
+to a directory named after it, with its XML manifest as `manifest.xml`, every file it stores, and a
+directory of resources for each package. A `.package` given directly is written to a directory of
+its resources.
+
+Each resource is written as `TTTTTTTT_GGGGGGGG_IIIIIIIIIIIIIIII` (its type, group, and instance in
+hexadecimal), with `.dds` for images, `.png` for thumbnails, `.xml` for tuning, and `.bin` for every
+other type. RefPack-compressed resources are decompressed and deleted entries are skipped. Resources
+are not converted further.
 
 ## Miscellaneous
 

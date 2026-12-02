@@ -11,6 +11,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `dade sims3 extract` unpacks _The Sims 3_ `.Sims3Pack` files and DBPF `.package` files without
+  s3pi or .NET, writing each resource decompressed under its type, group, and instance.
 - `dade itgps2 extract` converts the PlayStation 2 discs of _In The Groove_ and of the _In The
   Groove 2_ beta to a StepMania data tree. Songs come out as simfiles with WAV music and MPEG
   movies, neither re-encoded, beside the courses, themes, note skins, and characters.

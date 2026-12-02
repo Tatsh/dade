@@ -27,6 +27,7 @@ _GAMES = (
     'monopoly08',
     'rbplus',
     'rhythmin',
+    'sims3',
     'sopranos',
     'tgr',
     'thps2pc',
