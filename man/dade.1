@@ -27,9 +27,9 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "DADE" "1" "Nov 23, 2026" "0.3.0" "dade"
+.TH "DADE" "1" "Dec 03, 2026" "0.4.0" "dade"
 .SH NAME
-dade \- dade v0.3.0
+dade \- dade v0.4.0
 .SH COMMAND REFERENCE
 .sp
 Every game is a sub\-group of the top\-level \fBdade\fP command, and each tool is invoked as
@@ -123,6 +123,16 @@ Log and skip a conversion failure instead of stopping.
 .TP
 .B \-\-delete
 Delete converted intermediate files (the source is never touched).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-bpm <bpm>
+Tempo the avatar animations are timed at, in beats a minute.
+.INDENT 7.0
+.TP
+.B Default
+\fB120.0\fP
+.UNINDENT
 .UNINDENT
 .sp
 Arguments
@@ -1016,6 +1026,49 @@ Required argument
 .B OUTPUT
 Required argument
 .UNINDENT
+.SS skater2glb
+.sp
+Convert each skater model in SOURCES to a GLB with a skin and its clips as animations.
+.sp
+A source is a \fB\&.PSX\fP file with a \fB\&.PSH\fP header beside it, or a directory searched for them.
+A model that stores clips, compressed or as more than one pose clip, is written with its clips.
+Any other model is given the shared clips, matched to its parts by name, and a model the shared
+clips do not fit retains the poses it stores. A model without a hierarchy chunk is arranged by
+the parent comments of its header.
+.sp
+Usage
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+dade cli skater2glb [OPTIONS] SOURCES...
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Options
+.INDENT 0.0
+.TP
+.B \-o, \-\-output\-dir <output_dir>
+\fBRequired\fP Directory the GLB files are written to.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-c, \-\-clips <clips>
+Shared clips for models that store no clips. Defaults to SK2ANIM.PSX beside each model.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-d, \-\-debug
+Enable debug level logging.
+.UNINDENT
+.sp
+Arguments
+.INDENT 0.0
+.TP
+.B SOURCES
+Required argument(s)
+.UNINDENT
 .SS unpack\-pkr
 .sp
 Unpack the PKR2 resource pack PKR into DESTDIR.
@@ -1607,7 +1660,8 @@ Convert every Extreme\-G XG2 (N64) level and model in ROM to a binary glTF in OU
 .sp
 The two come out of the ROM differently. Models are stored as F3DEX2 display lists and are read
 straight off; levels are the same compressed bytecode the first game uses, with twenty opcodes
-instead of fifteen and a visibility byte in front of every triangle.
+instead of fifteen and a visibility byte in front of every triangle. A rider is written skinned
+to its skeleton, with every motion clip as an animation.
 .sp
 Usage
 .INDENT 0.0
@@ -2385,6 +2439,69 @@ Arguments
 .B SOURCE
 Required argument
 .UNINDENT
+.SS itgps2
+.sp
+In The Groove and In The Groove 2 (PlayStation 2) assets.
+.sp
+Usage
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+dade itgps2 [OPTIONS] COMMAND [ARGS]...
+.EE
+.UNINDENT
+.UNINDENT
+.SS extract
+.sp
+Convert In The Groove PS2 discs to StepMania songs, courses, and themes.
+.sp
+Each SOURCE is an ISO image of a disc or a directory of its files. Each release is written to a
+directory identifying it (itg or itg2\-beta).
+.sp
+Usage
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+dade itgps2 extract [OPTIONS] SOURCES...
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Options
+.INDENT 0.0
+.TP
+.B \-o, \-\-output\-dir <output_dir>
+Directory to write to.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-ffmpeg\-path <ffmpeg_path>
+Path to ffmpeg, used to write the movies.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-j, \-\-jobs <jobs>
+Number of streams to convert at once.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-video
+Skip writing the movies.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-d, \-\-debug
+Enable debug level logging.
+.UNINDENT
+.sp
+Arguments
+.INDENT 0.0
+.TP
+.B SOURCES
+Required argument(s)
+.UNINDENT
 .SS jubeatplus
 .sp
 Tools for the Konami iOS rhythm game jubeat plus.
@@ -2849,6 +2966,48 @@ Arguments
 .TP
 .B SOURCES
 Required argument(s)
+.UNINDENT
+.SS skin2glb
+.sp
+Convert each character under DATABASE/skins to a rigged and animated .glb.
+.sp
+Usage
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+dade maxpayne skin2glb [OPTIONS] DATABASE
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Options
+.INDENT 0.0
+.TP
+.B \-o, \-\-output\-dir <output_dir>
+Directory to write the .glb and .json files into.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-s, \-\-skin <skins>
+Convert only this skin, identified by its directory under skins. Repeatable.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-a, \-\-all\-clips
+Add every animation in the skeleton\(aqs anim directory, not only those the character\(aqs scripts list.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-d, \-\-debug
+Enable debug level logging.
+.UNINDENT
+.sp
+Arguments
+.INDENT 0.0
+.TP
+.B DATABASE
+Required argument
 .UNINDENT
 .SS misc
 .sp
@@ -3816,6 +3975,54 @@ Arguments
 .TP
 .B OUTPUT
 Required argument
+.UNINDENT
+.SS sims3
+.sp
+Unpack The Sims 3 custom content and packages.
+.sp
+Usage
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+dade sims3 [OPTIONS] COMMAND [ARGS]...
+.EE
+.UNINDENT
+.UNINDENT
+.SS extract
+.sp
+Unpack Sims3Pack files and the resources of their packages.
+.sp
+Each SOURCE is a .Sims3Pack or a .package. A Sims3Pack is written to a directory named after
+it, with its manifest, every file it stores, and a directory of resources for each package.
+.sp
+Usage
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+dade sims3 extract [OPTIONS] SOURCES...
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Options
+.INDENT 0.0
+.TP
+.B \-o, \-\-output\-dir <output_dir>
+Directory to write to.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-d, \-\-debug
+Enable debug level logging.
+.UNINDENT
+.sp
+Arguments
+.INDENT 0.0
+.TP
+.B SOURCES
+Required argument(s)
 .UNINDENT
 .SS sopranos
 .sp
