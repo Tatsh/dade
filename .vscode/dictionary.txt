@@ -145,10 +145,8 @@ csatriales
 cstring
 cstrings
 ctypes
-cuda
 cuebin
 culldl
-cupy
 cutoff
 darksphere
 dashcam
@@ -175,7 +173,6 @@ defried
 defries
 defry
 defusedxml
-delenv
 dequantise
 dequantized
 derbh
