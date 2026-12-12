@@ -47,7 +47,7 @@ dependencies = [
   "anyio>=4.16.0",
   "bascom>=0.2.0",
   "click>=8.5.1",
-  "cryptography<51; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  "cryptography<52; sys_platform == 'darwin' and platform_machine == 'x86_64'",
   "cryptography>=50.0.2; sys_platform != 'darwin' or platform_machine != 'x86_64'",
   "defusedxml>=0.7.1",
   "jinja2>=3.1.6",
