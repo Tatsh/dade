@@ -39,7 +39,7 @@ def extract_dialogue(output: Path, binary: Path | None, output_format: str) -> N
     The dialogue is copyrighted game content and is not shipped with this package; point --binary
     at a copy of the app you own. Without it the tables are written out empty, matching what a
     build does when no binary is available.
-    """  # ruff: ignore[docstring-missing-exception]
+    """  # ruff: ignore[undocumented-raised-exception]
     if binary is None:
         pools = empty_pools()
         log.debug('No binary given; writing empty tables to `%s`.', output)

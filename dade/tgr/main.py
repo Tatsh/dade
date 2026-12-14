@@ -54,7 +54,7 @@ def extract(sources: tuple[Path, ...],
 
     Each SOURCE is a cartridge image (.z64, .v64, or .n64), a directory of the disc or of an
     installation, an ISO image, or the cue sheet or .bin of a cue/bin pair.
-    """  # ruff: ignore[docstring-missing-exception]
+    """  # ruff: ignore[undocumented-raised-exception]
     ffmpeg = None
     if not no_audio:
         try:

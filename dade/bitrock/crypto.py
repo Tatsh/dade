@@ -121,7 +121,7 @@ def parse_payload_info(data: bytes) -> PayloadInfo:
     -------
     PayloadInfo
         The parsed header.
-    """  # ruff: ignore[missing-blank-line-after-summary]
+    """  # ruff: ignore[incorrect-blank-line-after-docstring-summary]
     times, iv, password_key, encrypted_key, ivs_hash = _PAYLOAD_INFO_HEADER.unpack_from(data)
     return PayloadInfo(times=times,
                        iv=iv,

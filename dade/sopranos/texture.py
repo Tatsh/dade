@@ -208,7 +208,7 @@ def decode(data: bytes, texture: TextureInfo) -> Image.Image:
     ------
     InvalidFormatError
         If the image's pixel data or palette runs past the end of the bank.
-    """  # ruff: ignore[docstring-extraneous-exception]
+    """  # ruff: ignore[extraneous-docstring-exception]
     return _decode_stored(data, texture).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
 
 

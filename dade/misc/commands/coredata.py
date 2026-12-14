@@ -37,7 +37,7 @@ def coredata(model: Path, mom: Path | None, *, archive: bool, sql: bool) -> None
     keyed archives, and each is dispatched on the class at its root. The ``.omo`` beside a
     current-version ``.mom`` is deliberately unsupported: it is Core Data's undocumented load-time
     cache of that same model and adds nothing the ``.mom`` lacks.
-    """  # ruff: ignore[docstring-missing-exception]
+    """  # ruff: ignore[undocumented-raised-exception]
     log.debug('Reading `%s`.', model)
     try:
         converted = convert(model, archive_mode=archive)
