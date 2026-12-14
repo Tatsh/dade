@@ -24,7 +24,7 @@ def pak_extract(pak: Path, outdir: Path) -> None:
     Unpack bundle PAK into OUTDIR.
 
     The bundle's member list comes from the sibling ``.pix`` index. It must sit beside PAK.
-    """  # ruff: ignore[docstring-missing-exception]
+    """  # ruff: ignore[undocumented-raised-exception]
     try:
         count = extract(pak, outdir)
     except FileNotFoundError as e:

@@ -44,7 +44,7 @@ def decode_texture(texture: Path, outdir: Path, palette: Path, codebook_dir: Pat
     A ``.map`` is palette-indexed and needs only the palette. A ``.vqm`` is vector-quantised and
     additionally needs the ``.cbk`` codebook it identifies. That is looked up in
     ``--codebook-dir``.
-    """  # ruff: ignore[docstring-missing-exception]
+    """  # ruff: ignore[undocumented-raised-exception]
     data = texture.read_bytes()
     colors = load_palette(palette.read_bytes())
     match texture.suffix.lower():

@@ -552,7 +552,7 @@ def read_ds_store(path: Path) -> DSStoreDict:
     dade.common.exceptions.InvalidFormatError
         When the file is not a Buddy allocator file, or a block, record, or data type inside it
         cannot be read.
-    """  # ruff: ignore[docstring-extraneous-exception]
+    """  # ruff: ignore[extraneous-docstring-exception]
     stream = io.BytesIO(path.read_bytes())
     alignment, offset, size = _read_header(stream)
     allocator = _read_allocator(stream, offset)

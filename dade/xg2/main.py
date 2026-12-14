@@ -301,13 +301,13 @@ def make_sf2(rom: Path,
     Build a SoundFont from the ALBankFile control bank at MELODIC_BANK in ROM.
 
     Melodic instruments are written to bank 0 and the drum kit, when the bank has one, to bank 128.
-    """  # ruff: ignore[docstring-missing-exception]
+    """  # ruff: ignore[undocumented-raised-exception]
     try:
         melodic = int(melodic_bank, 0)
         drums = int(drum_bank, 0) if drum_bank is not None else None
         soundfont = build_combined(rom.read_bytes(), melodic, drums, name, drum_key_offset)
     except ValueError as e:
-        log.error('%s', e)  # ruff:ignore[error-instead-of-exception]
+        log.error('%s', e)  # ruff:ignore[logging-error-instead-of-exception]
         raise click.Abort from e
     out.write_bytes(soundfont)
     click.echo(f'Wrote {out} ({len(soundfont)} bytes).')

@@ -36,7 +36,7 @@ def dump_map(board_path: Path, image: Path | None, scale: float, *, as_text: boo
     The board stores one square per record, with its coordinates, kind, message text, and the
     identifiers of the squares it links to, plus the deduplicated edge list the game builds from
     those links.
-    """  # ruff: ignore[docstring-missing-exception]
+    """  # ruff: ignore[undocumented-raised-exception]
     log.debug('Reading `%s`.', board_path)
     try:
         board = read_treasure_map(board_path)
