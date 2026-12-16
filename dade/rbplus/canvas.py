@@ -377,9 +377,9 @@ class PillowCanvas:
         self._draw.text((x, y), body, fill=fill, font=load_font(size))
 
     @contextmanager
-    def note(  # ruff: ignore[unused-self]
+    def note(  # ruff: ignore[no-self-use]
         self,
-        details: Mapping[str, Any]  # ruff: ignore[unused-method-parameter]
+        details: Mapping[str, Any]  # ruff: ignore[unused-method-argument]
     ) -> Generator[None, None, None]:
         """
         Draw one note. A drawn image reports nothing, and the details are dropped.
@@ -397,9 +397,9 @@ class PillowCanvas:
         yield
 
     @contextmanager
-    def marks(  # ruff: ignore[unused-self]
+    def marks(  # ruff: ignore[no-self-use]
             self,
-            kind: str  # ruff: ignore[unused-method-parameter]
+            kind: str  # ruff: ignore[unused-method-argument]
     ) -> Generator[None, None, None]:
         """
         Draw ruling of one kind, always shown by a drawn image.
@@ -417,9 +417,9 @@ class PillowCanvas:
         yield
 
     @contextmanager
-    def tied(  # ruff: ignore[unused-self]
+    def tied(  # ruff: ignore[no-self-use]
             self,
-            index: int  # ruff: ignore[unused-method-parameter]
+            index: int  # ruff: ignore[unused-method-argument]
     ) -> Generator[None, None, None]:
         """
         Draw what follows a note's lane, placed only once by a drawn image.
@@ -437,7 +437,7 @@ class PillowCanvas:
         yield
 
     @contextmanager
-    def head(self) -> Generator[None, None, None]:  # ruff: ignore[unused-self]
+    def head(self) -> Generator[None, None, None]:  # ruff: ignore[no-self-use]
         """
         Draw a note's disc, stored apart only where a page needs it.
 

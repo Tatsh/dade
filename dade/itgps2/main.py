@@ -59,7 +59,7 @@ def extract(sources: tuple[Path, ...],
 
     Each SOURCE is an ISO image of a disc or a directory of its files. Each release is written to a
     directory identifying it (itg or itg2-beta).
-    """  # ruff: ignore[undocumented-raised-exception]
+    """  # ruff: ignore[docstring-missing-exception]
     ffmpeg = None
     if not no_video:
         try:

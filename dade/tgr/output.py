@@ -129,7 +129,7 @@ def ffmpeg(executable: Path, source: Path, destination: Path, *arguments: str) -
     ------
     subprocess.CalledProcessError
         If FFmpeg exits with a non-zero status.
-    """  # ruff: ignore[extraneous-docstring-exception]
+    """  # ruff: ignore[docstring-extraneous-exception]
     destination.parent.mkdir(parents=True, exist_ok=True)
     sp.run((str(executable), '-hide_banner', '-loglevel', 'error', '-y', *arguments, '-i',
             str(source), str(destination)),

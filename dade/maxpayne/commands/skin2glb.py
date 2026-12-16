@@ -290,7 +290,7 @@ def _convert(database: Path, script: Path, output_dir: Path, *, every: bool) -> 
               "character's scripts list.")
 @debug_option
 def skin2glb(database: Path, output_dir: Path, skins: tuple[str, ...], *, every: bool) -> None:
-    """Convert each character under DATABASE/skins to a rigged and animated .glb."""  # ruff: ignore[undocumented-raised-exception]
+    """Convert each character under DATABASE/skins to a rigged and animated .glb."""  # ruff: ignore[docstring-missing-exception]
     wanted = {skin.lower() for skin in skins}
     scripts = sorted(p for p in (find_path(database, 'skins') or database).glob('*.txt')
                      if not wanted or p.stem.lower() in wanted)

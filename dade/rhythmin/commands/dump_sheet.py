@@ -159,7 +159,7 @@ def dump_sheet(package: Path, suffix: str, buttons: Path | None, direction: str,
     PACKAGE is a ``.orb`` or ``.acv``; the two use completely different chart formats, and which
     one this is is detected from the decrypted payload. SUFFIX gives the difficulty, and the entry
     read is ``sheet_<SUFFIX>``.
-    """  # ruff: ignore[undocumented-raised-exception]
+    """  # ruff: ignore[docstring-missing-exception]
     log.debug('Reading `%s` (%s).', package, suffix)
     try:
         rendered = _render(package,

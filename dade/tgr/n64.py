@@ -115,7 +115,7 @@ def extract_rom(source: Path, out: Path, ffmpeg_path: Path | None = None) -> dic
     ------
     InvalidFormatError
         If the source is not an unmodified cartridge image of Top Gear Rally.
-    """  # ruff: ignore[extraneous-docstring-exception]
+    """  # ruff: ignore[docstring-extraneous-exception]
     image = normalize(source.read_bytes())
     release = identify(image)
     root = out / release.region

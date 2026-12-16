@@ -211,7 +211,7 @@ class ISO9660Image:
         ------
         KeyError
             If no file exists at ``path``.
-        """  # ruff: ignore[extraneous-docstring-exception]
+        """  # ruff: ignore[docstring-extraneous-exception]
         lba, size = self._files[_normalize(path)]
         return lba * self._block_size, size
 

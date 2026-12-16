@@ -244,7 +244,7 @@ def extract_disc(source: Path, out: Path, ffmpeg_path: Path | None = None) -> di
     ------
     InvalidFormatError
         If the source is a file that is not a readable disc image.
-    """  # ruff: ignore[extraneous-docstring-exception]
+    """  # ruff: ignore[docstring-extraneous-exception]
     counts = dict.fromkeys(('cars', 'tracks', 'images', 'programs', 'other', 'music'), 0)
     cue = source if source.suffix.lower() == '.cue' else source.with_suffix('.cue')
     if ffmpeg_path is not None and source.is_file() and cue.is_file():

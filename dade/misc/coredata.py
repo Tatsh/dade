@@ -833,7 +833,7 @@ def build_sql(model: Mapping[str, Any], mom_types: Mapping[str, Mapping[str, str
         # This builds a script as text and never executes it, and the injection rule therefore does
         # not apply. The names interpolated come from the model being converted in any case.
         lines.append(
-            f"  SELECT {ordinals[destination]}, '{destination}', 0, "  # ruff: ignore[suspicious-sql-string-construction]
+            f"  SELECT {ordinals[destination]}, '{destination}', 0, "  # ruff: ignore[hardcoded-sql-expression]
             f'COALESCE(MAX(Z_PK), 0) FROM Z{destination.upper()};')
     lines += [
         '-- Z_METADATA (Z_VERSION, Z_UUID, Z_PLIST) is written by Core Data with the new',

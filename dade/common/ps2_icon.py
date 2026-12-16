@@ -199,16 +199,16 @@ def read_ps2_icon(data: bytes) -> PS2Icon:
         raise InvalidFormatError(msg)
     records = [_ICON_HEADER.size + index * stride for index in range(count)]
     shapes = tuple(
-        tuple(
-            tuple(value / _FIXED for value in struct.unpack_from('<3h', data, record + 8 * shape))
-            for record in records) for shape in range(shape_count))
+        tuple((x / _FIXED, y / _FIXED, z / _FIXED)
+              for x, y, z in (struct.unpack_from('<3h', data, record + 8 * shape)
+                              for record in records)) for shape in range(shape_count))
     normal = 8 * shape_count
     normals = tuple(
-        tuple(value / _FIXED for value in struct.unpack_from('<3h', data, record + normal))
-        for record in records)
+        (x / _FIXED, y / _FIXED, z / _FIXED)
+        for x, y, z in (struct.unpack_from('<3h', data, record + normal) for record in records))
     texcoords = tuple(
-        tuple(value / _FIXED for value in struct.unpack_from('<2h', data, record + normal + 8))
-        for record in records)
+        (u / _FIXED, v / _FIXED)
+        for u, v in (struct.unpack_from('<2h', data, record + normal + 8) for record in records))
     colors = tuple(struct.unpack_from('<4B', data, record + normal + 12) for record in records)
     _, frame_length, speed, _, frame_count = _ANIMATION_HEADER.unpack_from(data, end)
     position = end + _ANIMATION_HEADER.size

@@ -70,7 +70,7 @@ def extract(sources: tuple[Path, ...], output_dir: Path) -> None:
 
     Each SOURCE is a .Sims3Pack or a .package. A Sims3Pack is written to a directory named after
     it, with its manifest, every file it stores, and a directory of resources for each package.
-    """  # ruff: ignore[undocumented-raised-exception]
+    """  # ruff: ignore[docstring-missing-exception]
     for source in sources:
         try:
             _extract_source(source, output_dir / source.stem)

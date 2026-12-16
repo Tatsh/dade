@@ -50,14 +50,14 @@ async def _run(source: pathlib.Path, output: Path, *, jobs: int | None,
     -------
     int
         The process exit code (1 if any conversion failed, otherwise 0).
-    """  # ruff: ignore[undocumented-raised-exception]
+    """  # ruff: ignore[docstring-missing-exception]
     await output.mkdir(parents=True, exist_ok=True)
     concurrency = jobs if jobs and jobs > 0 else default_jobs()
     with using_tool_paths(tools), TemporaryDirectory() as work:
         try:
             prepared = await asyncio.to_thread(prepare_source, source, pathlib.Path(work))
         except (SourceError, ToolNotFoundError) as e:
-            log.error('%s', e)  # ruff:ignore[logging-error-instead-of-exception]
+            log.error('%s', e)  # ruff:ignore[error-instead-of-exception]
             raise click.Abort from e
         summary = await run_conversions(prepared, output, jobs=concurrency)
     click.echo(f'Converted {pluralize(summary.converted, "file")} into '
@@ -103,7 +103,7 @@ def main(source: pathlib.Path,
     Dreamcast GDI file, or a directory of already extracted PC or GD-ROM content. The source tree is
     mirrored into the output directory: recognised assets are converted and every other file is
     copied verbatim. The source is never modified.
-    """  # ruff:ignore[undocumented-raised-exception]
+    """  # ruff:ignore[docstring-missing-exception]
     tools = {'gdiextract': gdiextract_path, 'spvr2png': spvr2png_path, 'unshield': unshield_path}
     if asyncio.run(_run(source, output, jobs=jobs, tools=tools)):
         raise click.exceptions.Exit(1)

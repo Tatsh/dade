@@ -72,7 +72,7 @@ def main(input_: Path,
          keep_gz: bool = False,
          ignore_failures: bool = False,
          delete: bool = False) -> None:
-    """Unpack a PS2 Amplitude disc and convert its assets."""  # ruff: ignore[undocumented-raised-exception]
+    """Unpack a PS2 Amplitude disc and convert its assets."""  # ruff: ignore[docstring-missing-exception]
     unpacker = AmplitudeUnpacker(input_)
 
     async def run(on_status: Callable[[str], None] | None) -> dict[str, str]:
