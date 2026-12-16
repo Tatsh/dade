@@ -177,7 +177,7 @@ local utils = import 'utils.libjsonnet';
       'mini-css-extract-plugin': '^2.9.2',
       // Drives a real browser over the built site, the only way to check that a page is positioned
       // as it should be.
-      playwright: '^1.62.1',
+      playwright: '^1.65.2',
       react: '^19.0.0',
       'react-dom': '^19.0.0',
       sass: '^1.83.0',
