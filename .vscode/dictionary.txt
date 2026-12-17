@@ -30,6 +30,8 @@ appex
 appimage
 appinfo
 appl
+archflags
+archs
 aref
 argb
 armv
@@ -137,6 +139,7 @@ cookfsinfo
 coredata
 coveragerc
 coverallsapp
+cpython
 crdt
 cryptheader
 cryptoff
@@ -173,6 +176,7 @@ defried
 defries
 defry
 defusedxml
+delocate
 dequantise
 dequantized
 derbh
@@ -222,6 +226,7 @@ esbonio
 excinfo
 extern
 extm
+extractall
 falsepredicate
 fanm
 fbase
@@ -299,6 +304,7 @@ hairpick
 handoff
 happi
 harmonix
+hashlib
 hashstring
 hatbandana
 hatcap
@@ -309,6 +315,7 @@ headerless
 heightfield
 hepburn
 hermite
+hexdigest
 hhhi
 hhhiii
 hhii
@@ -403,6 +410,7 @@ lhipjoint
 lhuf
 lhumerus
 libaudio
+libcrypto
 libera
 libjsonnet
 librarys
@@ -416,6 +424,7 @@ linalg
 linecap
 linejoin
 linters
+lipo
 loadblock
 loadtile
 loadtlut
@@ -647,6 +656,7 @@ rstcheck
 rstr
 rsvg
 rtol
+rustup
 samp
 samplelength
 samplestart
@@ -694,6 +704,7 @@ shopt
 shpg
 shps
 shpx
+shutil
 shya
 siga
 signtool
@@ -732,6 +743,7 @@ soupsieve
 speedup
 sphinxcontrib
 spinny
+splitlines
 splittable
 spvr
 srts
@@ -830,6 +842,9 @@ unswizzled
 untile
 untiled
 unwalkable
+urllib
+urlopen
+urlretrieve
 usemtl
 userprofile
 usrdir
