@@ -479,6 +479,7 @@ multich
 muska
 myproject
 mypy
+mypyc
 namedtuples
 namesle
 nblocks
