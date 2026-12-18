@@ -31,7 +31,7 @@ def ds_store(store: Path) -> None:
     itself. Icon positions, window frames, and the property lists that store a view's settings are
     decoded; every other blob is reported as hex. The allocator's blocks, directories, and free
     lists are reported alongside the records.
-    """  # ruff: ignore[docstring-missing-exception]
+    """  # ruff: ignore[undocumented-raised-exception]
     log.debug('Reading `%s`.', store)
     try:
         converted = read_ds_store(store)

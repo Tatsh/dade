@@ -155,7 +155,7 @@ def dump_chart(package: Path,
     hold extends as a bar to its release, and each note of a chain is joined to the next by a line.
     The image includes a legend. With --flip time runs downward instead, and the notes fall down
     the page the way they fall down the screen.
-    """  # ruff: ignore[docstring-missing-exception]
+    """  # ruff: ignore[undocumented-raised-exception]
     try:
         # A file with the .rb suffix is meant as a package whether or not it opens as one, and a
         # broken one reports that rather than being taken for a chart.

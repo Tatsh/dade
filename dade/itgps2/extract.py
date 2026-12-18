@@ -194,7 +194,7 @@ def extract_disc(source: Path,
         If the source has no PCK packs, or an ``.av`` stream or a compressed entry is malformed.
     subprocess.CalledProcessError
         If ``ffmpeg`` fails to write a movie.
-    """  # ruff: ignore[docstring-extraneous-exception]
+    """  # ruff: ignore[extraneous-docstring-exception]
     counts: collections.Counter[str] = collections.Counter()
     with ExitStack() as stack:
         executable, packs = _packs(source, stack)

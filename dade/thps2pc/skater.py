@@ -316,7 +316,7 @@ def build_skater_glb(skater: Skater, names: Sequence[str], clips: Sequence[Clip]
     ------
     IndexError
         If ``clips`` is empty.
-    """  # ruff: ignore[docstring-extraneous-exception]
+    """  # ruff: ignore[extraneous-docstring-exception]
     parents = skater.parents
     document = GLBDocument('dade thps2pc')
     rotations, translations = clips[0].rotations[0], clips[0].translations[0]

@@ -367,7 +367,7 @@ def sample_curve(keys: list[dict[str, float]], frame: float) -> float:
     ------
     IndexError
         ``keys`` is empty.
-    """  # ruff: ignore[docstring-extraneous-exception]
+    """  # ruff: ignore[extraneous-docstring-exception]
     if frame <= keys[0]['frame']:
         return keys[0]['value']
     for start, end in itertools.pairwise(keys):

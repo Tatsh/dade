@@ -141,7 +141,7 @@ def ldb2glb(levels: tuple[Path, ...], output_dir: Path, jobs: int, database: Pat
     directories belong to; Max Payne 2 stores its props inside each level.
 
     Reading a level is processor-bound, and levels are therefore converted in parallel processes.
-    """  # ruff: ignore[docstring-missing-exception]
+    """  # ruff: ignore[undocumented-raised-exception]
     found: list[Path] = []
     for level in levels:
         found.extend(sorted(level.rglob('*.ldb')) if level.is_dir() else [level])

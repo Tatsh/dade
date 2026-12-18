@@ -379,7 +379,7 @@ def _has_devices(list_devices: Callable[[], list[str]]) -> bool:  # pragma: no c
     """
     try:
         return bool(list_devices())
-    except Exception:  # ruff: ignore[blind-except]  # A broken driver or missing platform means no usable device.
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception]  # A broken driver or missing platform means no usable device.
         return False
 
 
