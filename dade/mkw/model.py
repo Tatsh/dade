@@ -342,7 +342,7 @@ def _normals(data: bytes, vertex: int, records: np.ndarray) -> np.ndarray | None
         components = np.stack([((packed >> shift) & 0x3FF) for shift in (0, 10, 20)], axis=1)
         signed = np.where(components >= _SNORM10_SIGN_BIT,
                           components.astype('int32') - 1024, components)
-        normals = np.clip(signed.astype('float32') / 511.0, -1.0, 1.0)
+        normals: np.ndarray = np.clip(signed.astype('float32') / 511.0, -1.0, 1.0)
         lengths = np.linalg.norm(normals, axis=1)
         normals[lengths > 0] /= lengths[lengths > 0, None]
         normals[lengths == 0] = (0.0, 0.0, 1.0)

@@ -168,9 +168,12 @@ def _slerp(frames: np.ndarray, values: np.ndarray, frame: float) -> np.ndarray:
     if (dot := float(start @ end)) < 0:
         end, dot = -end, -dot
     if 1.0 - dot <= _SLERP_EPSILON:
-        return (1 - t) * start + t * end
+        linear: np.ndarray = (1 - t) * start + t * end
+        return linear
     theta = math.acos(dot)
-    return (math.sin((1 - t) * theta) * start + math.sin(t * theta) * end) / math.sin(theta)
+    spherical: np.ndarray = (math.sin(
+        (1 - t) * theta) * start + math.sin(t * theta) * end) / math.sin(theta)
+    return spherical
 
 
 def _lerp(frames: np.ndarray, values: np.ndarray, frame: float) -> np.ndarray:

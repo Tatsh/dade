@@ -409,7 +409,8 @@ _SWING = ((0.0, 4.0, 0.0), (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0), 2)
 
 
 def _clip(document: dict[str, Any], name: str) -> dict[str, Any]:
-    return next(a for a in document['animations'] if a['name'].endswith(name))
+    animations: list[dict[str, Any]] = document['animations']
+    return next(a for a in animations if a['name'].endswith(name))
 
 
 def _sampler_values(document: dict[str, Any], binary: bytes, accessor: int,

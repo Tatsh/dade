@@ -1062,7 +1062,7 @@ def _psmt8_addr(w: int, h: int) -> npt.NDArray[np.int64]:
     pos_y = (((y & ~3) >> 1) + (y & 1)) & 7
     col = pos_y * w * 2 + ((x + swap) & 7) * 4
     bsum = ((y >> 1) & 1) + ((x >> 2) & 2)
-    addr = (block + col + bsum).reshape(-1)
+    addr: npt.NDArray[np.int64] = (block + col + bsum).reshape(-1)
     _addr8_cache[key] = addr
     return addr
 
