@@ -62,13 +62,13 @@
     "pyright": "^1.1.414",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "sass": "^2.2.0",
+    "sass": "^2.3.0",
     "sass-loader": "^17.2.0",
     "terser-webpack-plugin": "^5.3.11",
     "ts-loader": "^10.0.0",
     "typescript": "^7.1.2",
-    "webpack": "^5.114.1",
-    "webpack-cli": "^7.2.3"
+    "webpack": "^5.114.4",
+    "webpack-cli": "^8.0.0"
   },
   "files": ["LICENSE.txt", "README.md", "man/dade.1"],
   "homepage": "https://tatsh.github.io/dade/",
